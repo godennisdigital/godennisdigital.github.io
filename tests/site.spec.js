@@ -10,7 +10,16 @@ test("shows the Dennis Digital brand and primary page content", async ({ page })
   await expect(page.getByRole("heading", { level: 1 })).toContainText("good website");
   await expect(page.locator("#services .service-item")).toHaveCount(4);
   await expect(page.locator("#work .project-card")).toHaveCount(3);
-  await expect(page.getByText("CONCEPT PROJECT").first()).toBeVisible();
+  await expect(page.locator("#work .project-tag")).toHaveText(["DEMO WEBSITE", "DEMO WEBSITE", "DEMO WEBSITE"]);
+  const projectLinks = await page.locator("#work .project-image").evaluateAll((links) =>
+    links.map((link) => link.getAttribute("href"))
+  );
+
+  expect(projectLinks).toEqual([
+    "https://godennisdigital.com/demo-apex-plumbing/",
+    "https://godennisdigital.com/demo-earlsfield-electricians/",
+    "https://godennisdigital.com/demo-wayridge-developments/#available-services",
+  ]);
 });
 
 test("all in-page links point to an existing section", async ({ page }) => {
