@@ -28,6 +28,25 @@ for (const viewport of viewports) {
     await expect(page.locator("#approach")).toBeVisible();
     await expect(page.locator("#contact-form")).toBeVisible();
 
+    const projectTextSpacing = await page.locator("#work .project-meta").evaluateAll((metas) =>
+      metas.map((meta) => {
+        const title = meta.querySelector("h3").getBoundingClientRect();
+        const description = meta.querySelector("p");
+        const descriptionBounds = description.getBoundingClientRect();
+        const descriptionStyle = getComputedStyle(description);
+
+        return {
+          gap: descriptionBounds.top - title.bottom,
+          fontSize: parseFloat(descriptionStyle.fontSize),
+          lineHeight: parseFloat(descriptionStyle.lineHeight)
+        };
+      })
+    );
+    for (const text of projectTextSpacing) {
+      expect(text.gap, "project title and description should have breathing room").toBeGreaterThanOrEqual(6);
+      expect(text.lineHeight, "project descriptions should have a readable line height").toBeGreaterThanOrEqual(text.fontSize * 1.4);
+    }
+
     if (viewport.width <= 640) {
       await expect(page.getByRole("button", { name: "Open navigation" })).toBeVisible();
       await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeHidden();

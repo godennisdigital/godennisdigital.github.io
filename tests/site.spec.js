@@ -9,6 +9,9 @@ test("shows the Dennis Digital brand and primary page content", async ({ page })
   await expect(page.getByRole("link", { name: "Dennis Digital, home" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("good website");
   await expect(page.locator("#services .service-item")).toHaveCount(4);
+  await expect(page.locator(".package-card")).toHaveCount(3);
+  await expect(page.locator(".package-price")).toHaveText(["£395", "£795", "£1,095"]);
+  await expect(page.locator(".care-price")).toHaveText(["£25/month", "£55/month"]);
   await expect(page.locator("#work .project-card")).toHaveCount(3);
   await expect(page.locator("#work .project-tag")).toHaveText(["DEMO WEBSITE", "DEMO WEBSITE", "DEMO WEBSITE"]);
   const projectLinks = await page.locator("#work .project-image").evaluateAll((links) =>
@@ -20,6 +23,31 @@ test("shows the Dennis Digital brand and primary page content", async ({ page })
     "https://godennisdigital.com/demo-earlsfield-electricians/",
     "https://godennisdigital.com/demo-wayridge-developments/#available-services",
   ]);
+});
+
+test("uses a light palette inspired by the logo", async ({ page }) => {
+  const palette = await page.evaluate(() => {
+    const styles = getComputedStyle(document.documentElement);
+    const primaryButton = getComputedStyle(document.querySelector(".nav-cta"));
+
+    return {
+      paper: styles.getPropertyValue("--paper").trim(),
+      ink: styles.getPropertyValue("--ink").trim(),
+      accent: styles.getPropertyValue("--accent").trim(),
+      buttonBackground: primaryButton.backgroundColor,
+      buttonText: primaryButton.color,
+      themeColor: document.querySelector('meta[name="theme-color"]').content
+    };
+  });
+
+  expect(palette).toEqual({
+    paper: "#f6f3ee",
+    ink: "#0e1a2b",
+    accent: "#ff7a3d",
+    buttonBackground: "rgb(255, 122, 61)",
+    buttonText: "rgb(14, 26, 43)",
+    themeColor: "#f6f3ee"
+  });
 });
 
 test("all in-page links point to an existing section", async ({ page }) => {
@@ -51,6 +79,8 @@ test("enquiry form posts to Formspree and validates input", async ({ page }) => 
   const business = page.getByLabel("What kind of business do you run?");
   const message = page.getByLabel("What would you like your website to do?");
 
+  await expect(page.getByRole("link", { name: "+44 7583 200164" })).toHaveAttribute("href", "tel:+447583200164");
+  await expect(page.getByRole("link", { name: "tom@godennisdigital.com" })).toHaveAttribute("href", "mailto:tom@godennisdigital.com");
   await expect(form).toHaveAttribute("method", "post");
   await expect(form).toHaveAttribute("action", "https://formspree.io/f/mljdvzbd");
 
