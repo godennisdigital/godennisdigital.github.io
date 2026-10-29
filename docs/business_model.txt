@@ -1,79 +1,113 @@
 {
   "business_model": {
-    "name": "Trades Website Freelance Business",
+    "name": "Dennis Digital",
     "location": "London, UK",
-    "value_proposition": "AI-accelerated web development turning multi-week builds into multi-day builds, using a reusable template customized per client",
+    "contact": {
+      "phone": "+44 7583 200164",
+      "email": "tom@godennisdigital.com"
+    },
+    "value_proposition": "Straightforward, carefully built websites that help independent tradespeople look professional and win more of the right work, without the long agency process.",
     "target_niche": {
-      "segment": "independent tradespeople and home services",
-      "examples": ["plumbers", "electricians", "builders", "roofers"],
-      "why": [
-        "high-intent search demand (emergency repairs)",
-        "easy ROI pitch: one extra job pays for the site",
-        "transactional sales process, minimal branding negotiation",
-        "low content friction: clients supply services list, coverage area, a few job photos"
-      ]
+      "segment": "independent tradespeople and local home-service businesses across London",
+      "examples": ["plumbers", "electricians", "builders", "heating engineers"],
+      "positioning": "Direct, personal web design and development for small trade businesses."
     },
-    "revenue_model": {
-      "project_fee_gbp": { "min": 1500, "max": 3500 },
-      "recurring_retainer_gbp_per_month": { "min": 50, "max": 100 },
-      "retainer_includes": ["hosting", "maintenance", "small content updates"]
-    }
-  },
-  "product_spec": {
-    "name": "Trades Template",
-    "type": "reusable, mobile-first website template",
-    "tech_stack": ["HTML5", "CSS3 (Flexbox/Grid)", "vanilla JavaScript"],
-    "explicitly_avoid": ["React/Vue/Next.js", "CSS frameworks (Bootstrap/Tailwind)", "build tools (Vite/Webpack)"],
-    "components_to_build": [
-      {
-        "name": "sticky_header",
-        "requirements": ["business name/logo", "persistent click-to-call button (tel: link)", "visible on scroll", "mobile nav toggle"]
-      },
-      {
-        "name": "hero_section",
-        "requirements": ["headline stating service + area", "hero image", "primary CTA (call or quote form)"]
-      },
-      {
-        "name": "services_grid",
-        "requirements": ["4-6 services", "icon + title + one-line description per service", "responsive grid/flex layout"]
-      },
-      {
-        "name": "service_area_section",
-        "requirements": ["embedded map (e.g. Google Maps iframe)", "list of covered boroughs/postcodes"]
-      },
-      {
-        "name": "photo_reviews_section",
-        "requirements": ["3+ job photos", "2-3 testimonial cards (name, star rating, quote)"]
-      },
-      {
-        "name": "quote_form",
-        "requirements": ["fields: name, phone, service needed, message", "client-side JS validation (required fields, valid phone format)", "no backend needed initially — console-log or Formspree-style submit"]
-      },
-      {
-        "name": "footer",
-        "requirements": ["NAP info (name, address, phone)", "opening hours", "social links"]
-      }
+    "services": [
+      "Mobile-first web design",
+      "Website development with clear services and calls to action",
+      "Local SEO foundations",
+      "Optional hosting, maintenance, and small content updates"
     ],
-    "design_requirements": {
-      "approach": "mobile-first",
-      "breakpoints": ["375px base", "768px tablet", "1200px+ desktop"],
-      "customization_points": ["logo", "colors", "local keywords", "service list", "coverage area", "job photos", "business name"]
+    "pricing": {
+      "status": "Introductory prices for the first few clients",
+      "project_packages_gbp": [
+        {
+          "name": "Starter",
+          "price": 395,
+          "scope": [
+            "One-page website",
+            "Tailored design",
+            "Contact links or enquiry form"
+          ]
+        },
+        {
+          "name": "Small Business",
+          "price": 795,
+          "scope": [
+            "Up to five pages",
+            "Tailored design",
+            "Contact form",
+            "Basic on-page SEO"
+          ]
+        },
+        {
+          "name": "Growth",
+          "price": 1095,
+          "scope": [
+            "Up to seven pages",
+            "Tailored design",
+            "Contact form",
+            "Local SEO foundations"
+          ]
+        }
+      ],
+      "ongoing_care_gbp_per_month": [
+        {
+          "name": "Care",
+          "price": 25,
+          "includes": ["Hosting", "Basic maintenance"]
+        },
+        {
+          "name": "Care + updates",
+          "price": 55,
+          "includes": [
+            "Hosting",
+            "Maintenance",
+            "Up to 30 minutes of small content updates per month"
+          ]
+        }
+      ],
+      "terms": {
+        "deposit": "50% deposit to book a project",
+        "final_payment": "Remaining balance due before launch",
+        "scope": "Each package has a defined page limit and revision allowance; larger changes are quoted separately.",
+        "third_party_costs": "Paid third-party services are quoted separately.",
+        "vat": "VAT, if applicable, is shown clearly in the quote."
+      }
     },
-    "file_structure": {
-      "index.html": "root",
-      "css/style.css": "styles",
-      "js/script.js": "interactivity (nav toggle, form validation, smooth scroll)",
-      "images/": "hero + job photos"
-    },
-    "stretch_goals": [
-      "real form handler via Formspree or similar (no backend code)",
-      "parameterize via a single JS config object (business name/colors/services) for fast per-client re-skinning",
-      "basic SEO: meta description, title tag, schema.org LocalBusiness structured data"
+    "portfolio_demos": [
+      {
+        "business": "Apex Plumbing & Heating",
+        "url": "https://godennisdigital.com/demo-apex-plumbing/"
+      },
+      {
+        "business": "Earlsfield Electricians",
+        "url": "https://godennisdigital.com/demo-earlsfield-electricians/"
+      },
+      {
+        "business": "Wayridge Developments",
+        "url": "https://godennisdigital.com/demo-wayridge-developments/#available-services"
+      }
     ]
   },
-  "goal": {
-    "objective": "land first paying client",
-    "deadline": "2027-03-31"
+  "delivery_approach": {
+    "process": [
+      "Understand the client's business and goals",
+      "Agree a clear project scope",
+      "Design, build, and refine the website",
+      "Launch after final payment"
+    ],
+    "technology": {
+      "stack": ["HTML5", "CSS3", "vanilla JavaScript"],
+      "principles": [
+        "Responsive, mobile-first layouts",
+        "Accessible, semantic markup",
+        "Fast, reliable pages with clear service information and calls to action"
+      ]
+    }
   },
-  "agent_task": "Build the Trades Template components listed under product_spec.components_to_build, in vanilla HTML/CSS/JS, mobile-first, using the placeholder content already established for 'Apex Plumbing & Heating' unless different sample content is supplied."
+  "goal": {
+    "objective": "Land the first paying client",
+    "deadline": "2027-03-31"
+  }
 }

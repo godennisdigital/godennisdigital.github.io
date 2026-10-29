@@ -18,6 +18,7 @@ These guidelines apply to all tasks in this workspace.
 - Use concise, focused questions to resolve ambiguity; when a sensible low-impact default is clear, state the assumption and proceed.
 - Preserve semantic HTML, keyboard access, descriptive link text, and useful image alternative text.
 - When adding or changing functionality, assess whether the test suite needs updating; add or update focused tests to cover new or changed behavior. Update directly related documentation when needed.
+- Whenever a business-model detail changes or is added (such as services, target customers, pricing, or commercial terms), update `docs/business_model.txt` in the same change so it remains the source of truth.
 - Do not expose secrets or introduce credentials into the repository.
 
 ## Validation
