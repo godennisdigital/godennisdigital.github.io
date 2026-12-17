@@ -91,6 +91,9 @@ h2 span { color: #596475; }
 .package-card ul { display: grid; gap: 10px; margin: 0; padding: 16px 0 0; border-top: 1px solid var(--line); list-style: none; }
 .package-card li { position: relative; padding-left: 15px; color: var(--muted); font-size: 10px; line-height: 1.5; }
 .package-card li::before { position: absolute; left: 0; color: var(--accent-strong); content: "✓"; }
+.package-demo { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--ink); font-size: 10px; font-weight: 600; line-height: 1.4; text-decoration: none; }
+.package-demo:hover { color: var(--accent-strong); }
+.package-demo span { font-size: 11px; }
 .care-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin: 35px 0 14px; }
 .care-heading h4, .care-card h4 { margin: 0; font: 600 15px var(--display); }
 .care-heading h4 span { color: var(--muted); font: 400 11px var(--body); }

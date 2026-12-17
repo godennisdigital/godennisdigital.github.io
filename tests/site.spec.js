@@ -13,7 +13,12 @@ test("shows the Dennis Digital brand and primary page content", async ({ page })
   await expect(page.locator(".package-price")).toHaveText(["£395", "£795", "£1,095"]);
   await expect(page.locator(".care-price")).toHaveText(["£25/month", "£55/month"]);
   await expect(page.locator("#work .project-card")).toHaveCount(3);
-  await expect(page.locator("#work .project-tag")).toHaveText(["DEMO WEBSITE", "DEMO WEBSITE", "DEMO WEBSITE"]);
+  await expect(page.locator("#work .project-tag")).toHaveText(["STARTER · £395", "SMALL BUSINESS · £795", "GROWTH · £1,095"]);
+  await expect(page.locator(".package-demo")).toHaveText([
+    "See Starter demo · Apex Plumbing ↗",
+    "See Small Business demo · Earlsfield Electricians ↗",
+    "See Growth demo · Wayridge Developments ↗",
+  ]);
   const projectLinks = await page.locator("#work .project-image").evaluateAll((links) =>
     links.map((link) => link.getAttribute("href"))
   );
